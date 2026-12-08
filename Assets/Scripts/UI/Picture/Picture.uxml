@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/Picture/Picture.uss?fileID=7433441132597879392&amp;guid=4a0a8f59474cc8f43acef55299c0c395&amp;type=3#Picture"/>
+    <ui:VisualElement name="Root" style="flex-grow: 1;">
+        <ui:Label text="Title of the picture" name="Title" class="title"/>
+        <ui:Image name="Screenshot" source="project://database/Assets/Screenshots/screenshot12-08-26%20(16-25-54).png?fileID=2800000&amp;guid=7c7532e33a673014d8b51fe20e99c0c7&amp;type=3#screenshot12-08-26 (16-25-54)" class="screenshot"/>
+        <ui:Label text="A description of the picture " name="Description" class="description"/>
+    </ui:VisualElement>
+</ui:UXML>

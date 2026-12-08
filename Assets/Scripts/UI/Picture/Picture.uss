@@ -1,0 +1,17 @@
+:root {
+}
+
+.title {
+    justify-content: flex-start;
+    -unity-text-align: middle-center;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.description {
+    -unity-text-align: upper-center;
+    font-size: 14px;
+}
+
+.screenshot {
+}
