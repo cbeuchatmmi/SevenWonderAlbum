@@ -9,28 +9,23 @@ public class Screenshot : MonoBehaviour
     private void OnEnable()
     {
         m_screenShotAction.action.performed += OnScreenshot;
+        m_screenShotAction.action.started += OnScreenshot;
+        m_screenShotAction.action.canceled += OnScreenshot;
     }
     
     private void OnDisable()
     {
+        m_screenShotAction.action.started -= OnScreenshot;
         m_screenShotAction.action.performed -= OnScreenshot;
+        m_screenShotAction.action.canceled -= OnScreenshot;
     }
 
     private void OnScreenshot(InputAction.CallbackContext context)
     {
-        print(context.phase);
-
         if (context.performed)
         {
-            print("Attack performed");
-        }
-        else if (context.started)
-        {
-            print("Attack started");
-        }
-        else if (context.canceled)
-        {
-            print("Attack canceled");
+            ScreenCapture.CaptureScreenshot(Application.dataPath + "/Screenshots/screenshot" + System.DateTime.Now.ToString("MM-dd-yy (HH-mm-ss)") + ".png");
+            print("Screenshot saved in = " + Application.dataPath + "/Screenshots/screenshot" + System.DateTime.Now.ToString("MM-dd-yy (HH-mm-ss)") + ".png");
         }
     }
 }
