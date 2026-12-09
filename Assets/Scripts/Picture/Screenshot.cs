@@ -22,10 +22,11 @@ public class Screenshot : MonoBehaviour
 
     private void OnScreenshot(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && GameManager.Instance.gameState == GameState.PICTURE)
         {
             ScreenCapture.CaptureScreenshot(Application.dataPath + "/Screenshots/screenshot" + System.DateTime.Now.ToString("MM-dd-yy (HH-mm-ss)") + ".png");
             print("Screenshot saved in = " + Application.dataPath + "/Screenshots/screenshot" + System.DateTime.Now.ToString("MM-dd-yy (HH-mm-ss)") + ".png");
+            PlaceInterestManager.Instance.GetPlaceInterest();
         }
     }
 }
